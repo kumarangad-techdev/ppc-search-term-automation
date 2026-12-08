@@ -21,4 +21,4 @@
 
 ## Monitor (human decides)
 
-- **lightweight camping stove** (Stoves - Generic): 2 sale(s) but ROAS 2.2x is below target 3.0x; keep, do not scale yet.
+- **lightweight camping stove** (Stoves - Generic): 2 sale(s) but ROAS 2.2x is below target 3.0x; keep, do not scale yet. AI: KEEP - Low cost per conversion and directly relevant to product catalog.
