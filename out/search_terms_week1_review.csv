@@ -1,0 +1,13 @@
+term,campaign,clicks,cost,conv,value,roas,action,confidence,suggested,reason,ai_opinion
+coleman stove,Stoves - Generic,16,24.3,0.0,0.0,0.0,ADD NEGATIVE,high,"phrase negative ""coleman""","$24.30 spent, 0 sales; ""coleman"" = competitor brand we do not stock.",
+free camping spots near me,Tents - Generic,18,22.4,0.0,0.0,0.0,ADD NEGATIVE,high,"phrase negative ""free""","$22.40 spent, 0 sales; ""free"" = wants a free option, not a purchase.",
+how to set up a tent,Tents - Generic,22,19.6,0.0,0.0,0.0,ADD NEGATIVE,high,"phrase negative ""how to""","$19.60 spent, 0 sales; ""how to"" = informational, not buying.",
+camp stove repair,Stoves - Generic,14,17.8,0.0,0.0,0.0,ADD NEGATIVE,high,"phrase negative ""repair""","$17.80 spent, 0 sales; ""repair"" = wants a fix for gear they already own.",
+kids sleeping bag,Sleeping Bags,11,13.2,0.0,0.0,0.0,ADD NEGATIVE,high,"phrase negative ""kids""","$13.20 spent, 0 sales; ""kids"" = we do not sell kids' products.",
+tent rental,Tents - Generic,8,10.9,0.0,0.0,0.0,ADD NEGATIVE,high,"phrase negative ""rental""","$10.90 spent, 0 sales; ""rental"" = wants to rent, not buy.",
+backpacking tent 2 person,Tents - Generic,42,61.2,3.0,567.0,9.26,ADD KEYWORD,high,exact match,"3 sale(s), ROAS 9.3x vs target 3.0x",
+portable propane stove two burner,Stoves - Generic,27,39.5,2.0,258.0,6.53,ADD KEYWORD,high,exact match,"2 sale(s), ROAS 6.5x vs target 3.0x",
+sleeping bag 20 degree,Sleeping Bags,25,33.7,1.0,149.0,4.42,ADD KEYWORD,low,exact match,"1 sale(s), ROAS 4.4x vs target 3.0x; only 1 sale so start with a small bid.",
+carbon trekking poles,Accessories,19,21.5,2.0,158.0,7.35,ADD KEYWORD,high,exact match,"2 sale(s), ROAS 7.3x vs target 3.0x",
+ridgeline tent review,Brand,9,4.1,1.0,189.0,46.1,ADD KEYWORD,low,exact match,"1 sale(s), ROAS 46.1x vs target 3.0x; only 1 sale so start with a small bid.",
+lightweight camping stove,Stoves - Generic,31,44.9,2.0,98.0,2.18,MONITOR,low,,"2 sale(s) but ROAS 2.2x is below target 3.0x; keep, do not scale yet.",

@@ -1,0 +1,21 @@
+{
+  "target_roas": 3.0,
+  "min_conversions_to_add": 1,
+  "high_confidence_conversions": 2,
+  "min_cost_to_negate_without_flag": 15.0,
+  "never_negate_words": ["pinecrest", "ridgeline", "ember", "driftwood", "summit", "basecamp"],
+  "bad_intent_words": {
+    "free": "wants a free option, not a purchase",
+    "rental": "wants to rent, not buy",
+    "rent": "wants to rent, not buy",
+    "repair": "wants a fix for gear they already own",
+    "how to": "informational, not buying",
+    "diy": "informational, not buying",
+    "kids": "we do not sell kids' products",
+    "used": "wants second-hand",
+    "coleman": "competitor brand we do not stock",
+    "msr": "competitor brand we do not stock",
+    "jobs": "job seeker",
+    "near me": "location/free-spot intent, we are online only"
+  }
+}
