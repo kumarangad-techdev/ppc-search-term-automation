@@ -2,11 +2,29 @@
 """Pinecrest PPC search-term reviewer.
 Usage: python review_search_terms.py reports/search_terms_weekN.csv [--llm]
 Output: out/<name>_review.csv and out/<name>_summary.md. Rules live in config.json.
---llm (optional, needs ANTHROPIC_API_KEY): asks Claude to judge only the 'MONITOR' terms."""
+--llm (optional, needs GEMINI_API_KEY or GOOGLE_API_KEY): asks Gemini to judge only the 'MONITOR' terms."""
 import csv, json, os, sys, urllib.request
 from pathlib import Path
 
 HERE = Path(__file__).parent
+
+def load_local_env():
+    """Load simple KEY=VALUE entries from .env without overriding shell values."""
+    env_file = HERE / ".env"
+    if not env_file.exists():
+        return
+    for line in env_file.read_text(encoding="utf-8").splitlines():
+        line = line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        name, value = line.split("=", 1)
+        name, value = name.strip(), value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in ("'", '"'):
+            value = value[1:-1]
+        if name:
+            os.environ.setdefault(name, value)
+
+load_local_env()
 CFG = json.loads((HERE / "config.json").read_text())
 REQUIRED = ["Search term", "Campaign", "Clicks", "Cost (USD)", "Conversions", "Conv. value (USD)"]
 
@@ -48,18 +66,26 @@ def classify(r):
     return "MONITOR", "low", "", f'{r["conv"]:.0f} sale(s) but ROAS {roas:.1f}x is below target {CFG["target_roas"]}x; keep, do not scale yet.'
 
 def llm_second_opinion(r):
-    key = os.environ.get("ANTHROPIC_API_KEY")
+    key = os.environ.get("GEMINI_API_KEY") or os.environ.get("GOOGLE_API_KEY")
     if not key:
         return None
     prompt = (f'Online camping gear store (tents, stoves, sleeping bags, trekking poles). Search term: "{r["term"]}", '
               f'campaign {r["campaign"]}, {r["clicks"]} clicks, ${r["cost"]} cost, {r["conv"]} conversions. '
               'Reply with one line: NEGATIVE, KEYWORD or KEEP, then a dash and a reason under 15 words.')
-    req = urllib.request.Request("https://api.anthropic.com/v1/messages",
-        data=json.dumps({"model": "claude-sonnet-4-6", "max_tokens": 100,
-                         "messages": [{"role": "user", "content": prompt}]}).encode(),
-        headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+    model = os.environ.get("GEMINI_MODEL", "gemini-3.5-flash-lite")
+    req = urllib.request.Request(
+        f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent",
+        data=json.dumps({
+            "contents": [{"role": "user", "parts": [{"text": prompt}]}],
+            "generationConfig": {"maxOutputTokens": 100, "temperature": 0.2},
+        }).encode(),
+        headers={"x-goog-api-key": key, "content-type": "application/json"},
+    )
     try:
-        return json.load(urllib.request.urlopen(req, timeout=30))["content"][0]["text"].strip()
+        data = json.load(urllib.request.urlopen(req, timeout=30))
+        parts = data.get("candidates", [{}])[0].get("content", {}).get("parts", [])
+        answer = "\n".join(part.get("text", "") for part in parts if part.get("text"))
+        return answer.strip() or "(AI check returned no text)"
     except Exception as e:
         return f"(AI check failed: {e})"
 

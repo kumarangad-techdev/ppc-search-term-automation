@@ -20,4 +20,4 @@ Install Python 3 from python.org. Put the `ppc-reviewer` folder on your computer
 ## If something looks wrong
 - "Missing columns" error: re-export the report and check the column names.
 - Setting changes (target return, bad words): edit `config.json`. Ask the PPC lead first.
-- Optional AI second opinion on MONITOR terms: set `ANTHROPIC_API_KEY`, add `--llm` to the command.
+- Optional Gemini second opinion on MONITOR terms: copy `.env.example` to `.env`, add your Gemini API key, and add `--llm` to the command. You can also set `GEMINI_API_KEY` or `GOOGLE_API_KEY` in your environment.

@@ -8,8 +8,11 @@ with a one-line reason for each.
 python review_search_terms.py reports/search_terms_week1.csv
 
 Output goes to the out/ folder. Rules (target ROAS, bad-intent words)
-are in config.json. Optional AI second opinion: set ANTHROPIC_API_KEY
-and add --llm.
+are in config.json. For an optional Gemini second opinion, copy
+`.env.example` to `.env`, add your Gemini API key, and run with `--llm`.
+The key can also be supplied through the `GEMINI_API_KEY` or
+`GOOGLE_API_KEY` environment variable. `.env` is ignored by Git. The model
+defaults to `gemini-3.5-flash-lite`; set `GEMINI_MODEL` to change it.
 
 ## Files
 - review_search_terms.py: the workflow
